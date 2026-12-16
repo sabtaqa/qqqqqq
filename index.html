@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Настя ♥ Даня — 2026</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="snow" class="snow"></div>
+
+  <!-- ========== 1. TITLE SCREEN ========== -->
+  <section id="screen-title" class="screen active">
+    <div class="title-map">
+      <!-- декорации -->
+      <div class="deco house house-1">🏠</div>
+      <div class="deco house house-2">🏠</div>
+      <div class="deco tree t1">🌲</div>
+      <div class="deco tree t2">🌲</div>
+      <div class="deco tree t3">🌲</div>
+      <div class="deco tree t4">🌲</div>
+      <div class="deco tree t5">🌲</div>
+      <div class="deco snowman">⛄</div>
+      <div class="deco lamp l1">💡</div>
+      <div class="deco lamp l2">💡</div>
+
+      <div class="title-names">
+        <span class="name-left">НАСТЯ</span>
+        <span class="heart">♥</span>
+        <span class="name-right">ДАНЯ</span>
+      </div>
+
+      <div class="title-characters">
+        <div class="pixel-char boy">
+          <div class="pc-head"></div>
+          <div class="pc-body boy-body"></div>
+        </div>
+        <div class="pixel-char girl">
+          <div class="pc-head girl-head"></div>
+          <div class="pc-body girl-body"></div>
+        </div>
+      </div>
+
+      <p class="title-sub">игра о нас · 2026</p>
+
+      <button id="btn-start" class="pixel-btn main-btn">▶ НАЧАТЬ</button>
+
+      <p class="title-footer">12 глав · воспоминания</p>
+    </div>
+  </section>
+
+  <!-- ========== 2. MAP SCREEN ========== -->
+  <section id="screen-map" class="screen">
+    <div class="map-header">
+      <span class="map-title">Весь наш 2026 — на одной карте</span>
+      <div class="map-progress">
+        <span id="opened-count">0</span>/12
+      </div>
+    </div>
+
+    <div class="world-map" id="world-map">
+      <!-- путь -->
+      <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M10,80 Q25,75 30,60 T50,45 T70,30 T90,20" 
+              fill="none" stroke="#fbbf24" stroke-width="1.2" 
+              stroke-dasharray="2 1.5" opacity="0.7"/>
+      </svg>
+
+      <!-- сундуки месяцев (позиции задаются в JS) -->
+      <div id="chests-layer"></div>
+
+      <!-- персонажи на карте -->
+      <div class="map-chars" id="map-chars">
+        <div class="mchar boy"></div>
+        <div class="mchar girl"></div>
+      </div>
+
+      <!-- декор -->
+      <div class="map-deco d-tree" style="left:8%;top:15%">🌲</div>
+      <div class="map-deco d-tree" style="left:18%;top:25%">🌲</div>
+      <div class="map-deco d-tree" style="left:75%;top:55%">🌲</div>
+      <div class="map-deco d-tree" style="left:85%;top:40%">🌲</div>
+      <div class="map-deco d-tree" style="left:60%;top:70%">🌲</div>
+      <div class="map-deco d-house" style="left:5%;top:60%">🏠</div>
+      <div class="map-deco d-house" style="left:80%;top:10%">🏠</div>
+      <div class="map-deco d-snowman" style="left:40%;top:75%">⛄</div>
+    </div>
+
+    <div class="map-hint">Кликай на сундуки, чтобы открыть главы</div>
+  </section>
+
+  <!-- ========== 3. CHAPTER SCREEN ========== -->
+  <section id="screen-chapter" class="screen">
+    <div class="chapter-scene">
+      <div class="chapter-bg">
+        <div class="ch-lamp">💡</div>
+        <div class="ch-chars">
+          <div class="pixel-char boy small">
+            <div class="pc-head"></div>
+            <div class="pc-body boy-body"></div>
+          </div>
+          <div class="pixel-char girl small">
+            <div class="pc-head girl-head"></div>
+            <div class="pc-body girl-body"></div>
+          </div>
+        </div>
+        <div class="ch-names">
+          <span>Даня</span>
+          <span>Настя</span>
+        </div>
+      </div>
+
+      <div class="chapter-panel">
+        <div class="ch-label">ГЛАВА <span id="ch-num">1</span></div>
+        <div class="ch-month" id="ch-month">ЯНВАРЬ</div>
+        <div class="ch-sub" id="ch-sub">Начало нашей истории...</div>
+
+        <div class="ch-actions">
+          <button id="btn-back-map" class="pixel-btn small">← НА КАРТУ</button>
+          <button id="btn-open-month" class="pixel-btn small accent">ОТКРЫТЬ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. MONTH / CALENDAR SCREEN ========== -->
+  <section id="screen-month" class="screen">
+    <div class="calendar-wrap">
+      <div class="cal-header">
+        <div>
+          <div class="cal-month-name" id="cal-month-name">ЯНВАРЬ <span>2026</span></div>
+          <div class="cal-subtitle" id="cal-subtitle">Горячий шоколад в снегопад</div>
+        </div>
+        <button id="btn-close-cal" class="close-btn">✕</button>
+      </div>
+
+      <div class="cal-chars-mini">
+        <div class="pixel-char boy tiny">
+          <div class="pc-head"></div>
+          <div class="pc-body boy-body"></div>
+        </div>
+        <div class="pixel-char girl tiny">
+          <div class="pc-head girl-head"></div>
+          <div class="pc-body girl-body"></div>
+        </div>
+      </div>
+
+      <div class="calendar" id="calendar">
+        <!-- дни генерируются JS -->
+      </div>
+
+      <div class="cal-footer">
+        <span class="cal-progress" id="cal-progress">0 / 0 воспоминаний</span>
+        <button id="btn-to-map" class="pixel-btn small">НА КАРТУ ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. MEMORY POPUP ========== -->
+  <div id="memory-popup" class="popup hidden">
+    <div class="popup-content">
+      <div class="popup-date" id="popup-date">10 января</div>
+      <div class="popup-text" id="popup-text">Текст воспоминания...</div>
+      <button id="btn-close-popup" class="pixel-btn small">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+
+  <!-- ========== 6. LETTER ========== -->
+  <section id="screen-letter" class="screen">
+    <div class="letter-box">
+      <div class="letter-title">✦ Письмо для тебя ✦</div>
+      <div class="letter-body">
+        <p>Моя Настя,</p>
+        <p>Мы прошли вместе весь 2026-й — 12 глав, десятки маленьких моментов, которые я хочу помнить всегда.</p>
+        <p>Этот путь на карте — всего лишь способ сказать тебе, как много ты для меня значишь.</p>
+        <p>Спасибо, что ты есть. Спасибо за тепло, за смех, за то, что рядом.</p>
+        <p>С Новым годом. Давай напишем ещё одну прекрасную главу — уже в 2027-м.</p>
+        <p class="sign">С любовью,<br>Даня</p>
+      </div>
+      <button id="btn-restart" class="pixel-btn">ПРОЙТИ ЕЩЁ РАЗ</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
